@@ -1,13 +1,13 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-/* com.oculusdesktop.Lighting1. Apps update separately from the system image, so members are only ever added. Reading
+/* org.orbylis.Lighting1. Apps update separately from the system image, so members are only ever added. Reading
  * is open to all; changing anything is for whoever is at the computer (polkit). */
-[DBus (name = "com.oculusdesktop.Lighting1")]
+[DBus (name = "org.orbylis.Lighting1")]
 public class Lighting.Service : Object {
-    private const string ACTION = "com.oculusdesktop.lighting.control";
+    private const string ACTION = "org.orbylis.lighting.control";
 
     /* Devices or their settings are different: call GetDevices again */
     public signal void changed ();
@@ -63,9 +63,9 @@ public class Lighting.Service : Object {
             properties.add ("{sv}", "AudioGain", new Variant.int32 (audio_gain));
             properties.add ("{sv}", "AudioScan", new Variant.boolean (audio_scan));
             try {
-                bus.emit_signal (null, "/com/oculusdesktop/Lighting1", "org.freedesktop.DBus.Properties",
+                bus.emit_signal (null, "/org/orbylis/Lighting1", "org.freedesktop.DBus.Properties",
                                  "PropertiesChanged",
-                                 new Variant ("(sa{sv}as)", "com.oculusdesktop.Lighting1", properties,
+                                 new Variant ("(sa{sv}as)", "org.orbylis.Lighting1", properties,
                                               (VariantBuilder?) null));
             } catch (Error e) {
                 warning ("Announcing: %s", e.message);

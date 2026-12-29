@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -15,10 +15,10 @@ public class Lighting.Plug : Switchboard.Plug {
 
         Object (
             category: Category.HARDWARE,
-            code_name: "com.oculusdesktop.settings.lighting",
+            code_name: "org.orbylis.settings.lighting",
             display_name: _("Lighting"),
             description: _("Set the colors of keyboard and computer lights"),
-            icon: "com.oculusdesktop.settings.lighting",
+            icon: "org.orbylis.settings.lighting",
             supported_settings: settings
         );
     }

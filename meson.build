@@ -1,5 +1,5 @@
 project(
-    'com.oculusdesktop.Lighting',
+    'org.orbylis.Lighting',
     'vala', 'c',
     version: '27.0',
     meson_version: '>= 0.61'
@@ -13,7 +13,7 @@ datadir = prefix / get_option('datadir')
 
 add_project_arguments(
     '-DGETTEXT_PACKAGE="@0@"'.format(meson.project_name()),
-    '-DG_LOG_DOMAIN="oculus-lighting"',
+    '-DG_LOG_DOMAIN="orbylis-lighting"',
     language: 'c'
 )
 add_project_arguments(
@@ -67,7 +67,7 @@ if get_option('services')
 
     test_daemon = executable('test-daemon', [support, backend, client_source, files('tests/FakeDaemon.vala', 'tests/TestDaemon.vala')],
                              dependencies: daemon_deps, build_by_default: false)
-    daemon_binary = meson.project_build_root() / 'src' / 'oculus-lightingd'
+    daemon_binary = meson.project_build_root() / 'src' / 'orbylis-lightingd'
     test('daemon', test_daemon, env: test_env + ['LIGHTINGD=' + daemon_binary], timeout: 120,
          depends: lightingd)
 

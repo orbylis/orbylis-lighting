@@ -5,7 +5,7 @@ foreach size : ['16', '24', '32', '48', '64', '128']
         install_data(
             'settings' / size + '.svg',
             install_dir: datadir / 'icons' / 'hicolor' / theme_dir / 'apps',
-            rename: 'com.oculusdesktop.settings.lighting.svg'
+            rename: 'org.orbylis.settings.lighting.svg'
         )
     endforeach
 endforeach

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -7,7 +7,7 @@ public class Lighting.Application : Gtk.Application {
     public static GLib.Settings settings;
 
     public Application () {
-        Object (application_id: "com.oculusdesktop.Lighting", flags: ApplicationFlags.DEFAULT_FLAGS);
+        Object (application_id: "org.orbylis.Lighting", flags: ApplicationFlags.DEFAULT_FLAGS);
     }
 
     construct {
@@ -20,7 +20,7 @@ public class Lighting.Application : Gtk.Application {
     protected override void startup () {
         base.startup ();
         Granite.init ();
-        settings = new GLib.Settings ("com.oculusdesktop.Lighting");
+        settings = new GLib.Settings ("org.orbylis.Lighting");
 
         var quit_action = new SimpleAction ("quit", null);
         quit_action.activate.connect (() => quit ());

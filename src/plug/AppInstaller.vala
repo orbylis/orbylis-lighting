@@ -1,11 +1,11 @@
 /*
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-/* Whether the Lighting app is here, and installing it from the Oculus remote. One for all pages. */
+/* Whether the Lighting app is here, and installing it from the Orbylis remote. One for all pages. */
 public class Lighting.AppInstaller : Object {
-    private const string APP_ID = "com.oculusdesktop.Lighting";
+    private const string APP_ID = "org.orbylis.Lighting";
 
     private static AppInstaller? instance = null;
 
@@ -45,7 +45,7 @@ public class Lighting.AppInstaller : Object {
         try {
             var process = new Subprocess (
                 STDOUT_SILENCE | STDERR_PIPE,
-                "flatpak", "install", "--system", "--assumeyes", "oculus", APP_ID
+                "flatpak", "install", "--system", "--assumeyes", "orbylis", APP_ID
             );
             string? errors;
             yield process.communicate_utf8_async (null, null, null, out errors);

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -704,12 +704,12 @@ private void test_program () {
         var app = launcher.spawnv ({ Environment.get_variable ("LIGHTING_APP") });
         var bus = Bus.get_sync (BusType.SESSION);
         var present = false;
-        Bus.watch_name_on_connection (bus, "com.oculusdesktop.Lighting", BusNameWatcherFlags.NONE,
+        Bus.watch_name_on_connection (bus, "org.orbylis.Lighting", BusNameWatcherFlags.NONE,
                                       () => { present = true; });
         // Its window asks the service for what can be heard
         Support.wait_until (() => present && backend.property ("AudioScan").get_boolean (), "the app");
 
-        bus.call.begin ("com.oculusdesktop.Lighting", "/com/oculusdesktop/Lighting", "org.gtk.Actions", "Activate",
+        bus.call.begin ("org.orbylis.Lighting", "/org/orbylis/Lighting", "org.gtk.Actions", "Activate",
                         new Variant ("(sava{sv})", "quit", null, null), null, DBusCallFlags.NONE, -1);
         var ended = false;
         app.wait_async.begin (null, () => { ended = true; });
@@ -730,7 +730,7 @@ public int main (string[] args) {
     Widgets.provide_accounts ();
     Adw.init ();
     Granite.init ();
-    application = new Gtk.Application ("com.oculusdesktop.LightingTest", ApplicationFlags.NON_UNIQUE);
+    application = new Gtk.Application ("org.orbylis.LightingTest", ApplicationFlags.NON_UNIQUE);
     try {
         application.register ();
     } catch (Error e) {

@@ -1,16 +1,16 @@
 [Unit]
 Description=Lighting control
-Wants=oculus-openrgb.service
-After=oculus-openrgb.service
+Wants=orbylis-openrgb.service
+After=orbylis-openrgb.service
 
 [Service]
 Type=dbus
-BusName=com.oculusdesktop.Lighting1
-ExecStart=@libexecdir@/oculus-lightingd
-User=oculus-lighting
+BusName=org.orbylis.Lighting1
+ExecStart=@libexecdir@/orbylis-lightingd
+User=orbylis-lighting
 # The device server's socket
-SupplementaryGroups=oculus-rgb
-StateDirectory=oculus-lighting
+SupplementaryGroups=orbylis-rgb
+StateDirectory=orbylis-lighting
 StateDirectoryMode=0700
 Restart=on-failure
 RestartSec=5

@@ -1,0 +1,3 @@
+u orbylis-lighting - "Lighting control" /var/lib/orbylis-lighting
+g orbylis-rgb -
+m orbylis-lighting orbylis-rgb

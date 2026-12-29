@@ -1,10 +1,10 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /* The service, as the Settings page and the app see it */
-[DBus (name = "com.oculusdesktop.Lighting1")]
+[DBus (name = "org.orbylis.Lighting1")]
 private interface Lighting.Remote : Object {
     public signal void changed ();
 
@@ -201,9 +201,9 @@ public class Lighting.Client : Object {
 
     private async void connect_service () {
         // Tests serve on the session bus
-        var bus = Environment.get_variable ("OCULUS_LIGHTING_TEST") != null ? BusType.SESSION : BusType.SYSTEM;
+        var bus = Environment.get_variable ("ORBYLIS_LIGHTING_TEST") != null ? BusType.SESSION : BusType.SYSTEM;
         try {
-            remote = yield Bus.get_proxy (bus, "com.oculusdesktop.Lighting1", "/com/oculusdesktop/Lighting1");
+            remote = yield Bus.get_proxy (bus, "org.orbylis.Lighting1", "/org/orbylis/Lighting1");
             remote.changed.connect (() => load.begin ());
             ((DBusProxy) remote).notify["g-name-owner"].connect (() => load.begin ());
             yield load ();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -28,13 +28,13 @@ public class Fake.Backend : Object {
         try {
             bus = Bus.get_sync (BusType.SESSION);
             service = new Service (engine, bus, check_callers);
-            object_id = bus.register_object ("/com/oculusdesktop/Lighting1", service);
+            object_id = bus.register_object ("/org/orbylis/Lighting1", service);
         } catch (Error e) {
             error ("%s", e.message);
         }
 
         var has_name = false;
-        name_id = Bus.own_name_on_connection (bus, "com.oculusdesktop.Lighting1", BusNameOwnerFlags.NONE,
+        name_id = Bus.own_name_on_connection (bus, "org.orbylis.Lighting1", BusNameOwnerFlags.NONE,
                                               () => { has_name = true; });
         engine.start ();
         Support.wait_until (() => has_name && engine.devices.length == server.devices.length

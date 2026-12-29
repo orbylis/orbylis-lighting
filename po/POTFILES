@@ -15,6 +15,6 @@ src/ui/Client.vala
 src/ui/ColorRow.vala
 src/ui/EffectControls.vala
 src/ui/PaletteRow.vala
-data/app/com.oculusdesktop.Lighting.desktop.in
-data/app/com.oculusdesktop.Lighting.metainfo.xml.in
-data/com.oculusdesktop.lighting.policy
+data/app/org.orbylis.Lighting.desktop.in
+data/app/org.orbylis.Lighting.metainfo.xml.in
+data/org.orbylis.lighting.policy

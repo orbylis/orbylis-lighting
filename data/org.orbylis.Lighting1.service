@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.orbylis.Lighting1
+Exec=/bin/false
+User=orbylis-lighting
+SystemdService=orbylis-lightingd.service

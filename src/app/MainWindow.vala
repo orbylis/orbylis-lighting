@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -89,7 +89,7 @@ public class Lighting.MainWindow : Gtk.ApplicationWindow {
         };
 
         placeholder = new Granite.Placeholder (_("Looking for Lights…")) {
-            icon = new ThemedIcon ("com.oculusdesktop.settings.lighting"),
+            icon = new ThemedIcon ("org.orbylis.settings.lighting"),
             vexpand = true
         };
         var empty_header = new Gtk.HeaderBar () {

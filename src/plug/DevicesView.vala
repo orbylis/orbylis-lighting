@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -23,7 +23,7 @@ public class Lighting.DevicesView : Gtk.Box {
         headerbar.add_css_class ("flat");
 
         placeholder = new Granite.Placeholder (_("Looking for Lights…")) {
-            icon = new ThemedIcon ("com.oculusdesktop.settings.lighting"),
+            icon = new ThemedIcon ("org.orbylis.settings.lighting"),
             vexpand = true
         };
 
@@ -62,9 +62,9 @@ public class Lighting.DevicesView : Gtk.Box {
             shrink_end_child = false
         };
 
-        var schema_source = SettingsSchemaSource.get_default ().lookup ("io.elementary.settings", true);
+        var schema_source = SettingsSchemaSource.get_default ().lookup ("org.orbylis.settings", true);
         if (schema_source != null && schema_source.has_key ("sidebar-position")) {
-            var settings = new Settings ("io.elementary.settings");
+            var settings = new Settings ("org.orbylis.settings");
             settings.bind ("sidebar-position", paned, "position", DEFAULT);
         }
 
@@ -126,7 +126,7 @@ public class Lighting.DevicesView : Gtk.Box {
 
         if (client.devices.length > 0) {
             if (!pages.contains ("")) {
-                add_page (new DevicePage (client, "", _("All Devices"), "com.oculusdesktop.settings.lighting"));
+                add_page (new DevicePage (client, "", _("All Devices"), "org.orbylis.settings.lighting"));
             }
 
             foreach (unowned var info in client.devices) {

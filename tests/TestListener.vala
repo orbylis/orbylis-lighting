@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -7,10 +7,10 @@
  * reached and nothing is recorded. */
 using Lighting;
 
-private const string NAME = "com.oculusdesktop.Lighting1";
-private const string PATH = "/com/oculusdesktop/Lighting1";
+private const string NAME = "org.orbylis.Lighting1";
+private const string PATH = "/org/orbylis/Lighting1";
 
-[DBus (name = "com.oculusdesktop.Lighting1")]
+[DBus (name = "org.orbylis.Lighting1")]
 private class FakeService : Object {
     public bool audio_wanted { get; set; }
     public bool audio_scan { get; set; }
@@ -166,8 +166,8 @@ fi
     Support.wait_until (() => lines (recordings ()) == 3 && lines (links ()) >= 2, "the links");
     assert_true (last_recording ().contains ("node.autoconnect = false"));
     assert_false (last_recording ().contains ("--target"));
-    assert_true (links ().contains ("player:output_FL oculus-lighting-audio:input_MONO"));
-    assert_true (links ().contains ("player:output_FR oculus-lighting-audio:input_MONO"));
+    assert_true (links ().contains ("player:output_FL orbylis-lighting-audio:input_MONO"));
+    assert_true (links ().contains ("player:output_FR orbylis-lighting-audio:input_MONO"));
     assert_false (links ().contains ("other:"));
 
     // Something that is not there falls back to what is playing; so does a name that is not safe to pass on

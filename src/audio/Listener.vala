@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,8 +8,8 @@
  * Only the loudness of sixteen frequency bands leaves the process. */
 namespace Lighting {
     public class Listener : Object {
-        private const string NAME = "com.oculusdesktop.Lighting1";
-        private const string PATH = "/com/oculusdesktop/Lighting1";
+        private const string NAME = "org.orbylis.Lighting1";
+        private const string PATH = "/org/orbylis/Lighting1";
         /* How often to look for audio that came or went, while listening */
         private const uint SCAN_SECONDS = 4;
         /* A second of silent blocks. The service takes levels it no longer hears from as silence, so there is no need
@@ -134,7 +134,7 @@ namespace Lighting {
                         if (line.has_prefix (node + ":output_")) {
                             // "File exists" when it is already linked: fine
                             var link = new Subprocess (SubprocessFlags.STDERR_SILENCE, "pw-link", line,
-                                                       "oculus-lighting-audio:input_MONO");
+                                                       "orbylis-lighting-audio:input_MONO");
                             yield link.wait_async ();
                         }
                     }
@@ -200,7 +200,7 @@ namespace Lighting {
 
         private void start () {
             heard = target ();
-            var properties = "node.name = oculus-lighting-audio";
+            var properties = "node.name = orbylis-lighting-audio";
             var arguments = new string[] {
                 "pw-record", "--raw", "--rate", "%d".printf (Spectrum.RATE), "--channels", "1", "--format", "s16",
                 "--latency", "30ms"

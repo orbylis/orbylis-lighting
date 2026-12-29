@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 namespace Lighting {
     /* Nodes made for audio coming from, or going to, another computer carry this in their name */
-    public const string NET_PREFIX = "oculus-net.";
+    public const string NET_PREFIX = "orbylis-net.";
 
     public const string KIND_MONITOR = "monitor";
     public const string KIND_REMOTE = "remote";
@@ -78,7 +78,7 @@ namespace Lighting {
                     }
 
                     if ((media_class != "Audio/Sink" && media_class != "Audio/Source") || !is_valid_id (node_name)
-                        || node_name == "oculus-lighting-audio") {
+                        || node_name == "orbylis-lighting-audio") {
                         continue;
                     }
 
@@ -115,7 +115,7 @@ namespace Lighting {
         private static void add_app (GenericArray<AudioSource> apps, Json.Object props, string node_name) {
             var app = props.get_string_member_with_default ("application.name", "");
             if (app == "" || !is_valid_id (APP_PREFIX + app) || !is_valid_id (node_name) || node_name.contains (":")
-                || app == "oculus-lighting-audio") {
+                || app == "orbylis-lighting-audio") {
                 return;
             }
 

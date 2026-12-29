@@ -1,13 +1,13 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /* The service against a fake device server: what reaches the hardware, what the bus says, and who may change it */
 using Lighting;
 
-private const string NAME = "com.oculusdesktop.Lighting1";
-private const string PATH = "/com/oculusdesktop/Lighting1";
+private const string NAME = "org.orbylis.Lighting1";
+private const string PATH = "/org/orbylis/Lighting1";
 
 /* A fresh service in front of a fresh fake server for each case that asks for one */
 private Fake.Backend? backend = null;
@@ -290,7 +290,7 @@ private void test_bus_interface () {
     assert_false (backend.store.detect_smbus);
     Support.wait_until (() => backend.server.count (Protocol.Packet.RESCAN) == 1, "the rescan");
     var setting = backend.server.last (Protocol.Packet.MODIFY_SETTINGS);
-    assert_true (((string) setting.payload).contains ("\"oculus_detect_i2c\":false"));
+    assert_true (((string) setting.payload).contains ("\"orbylis_detect_i2c\":false"));
     ok (bus, "SetDetectSmbus", new Variant ("(b)", false));
     Support.wait_ms (100);
     assert_cmpint64 ((int64) backend.server.count (Protocol.Packet.RESCAN), CompareOperator.EQ, 1);
@@ -388,7 +388,7 @@ private void test_who_may_change () {
 
     var everything = new Variant ("(@ass)", keys ({}), """{"color":"#ff0000"}""");
     assert_cmpstr (refusal (bus, "SetDevices", everything), CompareOperator.EQ, "org.freedesktop.DBus.Error.AccessDenied");
-    assert_cmpstr (polkit.asked, CompareOperator.EQ, "com.oculusdesktop.lighting.control");
+    assert_cmpstr (polkit.asked, CompareOperator.EQ, "org.orbylis.lighting.control");
     assert_cmpint64 ((int64) backend.store.devices.size (), CompareOperator.EQ, 0);
     refusal (bus, "SetDetectSmbus", new Variant ("(b)", false));
     refusal (bus, "SetAudioSource", new Variant ("(s)", "sink"));
@@ -541,7 +541,7 @@ private void test_damaged_state () {
     var path = Path.build_filename (Support.directory (), "damaged.json");
     Support.write_file (path, "{ not json");
     var store = new Store (path);
-    Test.expect_message ("oculus-lighting", LogLevelFlags.LEVEL_WARNING, "*damaged*");
+    Test.expect_message ("orbylis-lighting", LogLevelFlags.LEVEL_WARNING, "*damaged*");
     store.load ();
     Test.assert_expected_messages ();
     assert_cmpint64 ((int64) store.devices.size (), CompareOperator.EQ, 0);

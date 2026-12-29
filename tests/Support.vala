@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -50,7 +50,7 @@ namespace Support {
             Environment.set_variable ("XAUTHORITY", authority, true);
         }
         Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", test_bus.get_bus_address (), true);
-        Environment.set_variable ("OCULUS_LIGHTING_TEST", "1", true);
+        Environment.set_variable ("ORBYLIS_LIGHTING_TEST", "1", true);
         return true;
     }
 

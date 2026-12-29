@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -65,7 +65,7 @@ private void test_store () {
     var path = Path.build_filename (dir, "state.json");
     var store = new Store (path);
     store.detect_smbus = false;
-    store.audio_source = "oculus-net.desktop.monitor";
+    store.audio_source = "orbylis-net.desktop.monitor";
     store.audio_delay_ms = 250;
     store.audio_gain = 70;
     store.devices["abc"] = settings_from ("""{"color":"#ff0000"}""");
@@ -75,7 +75,7 @@ private void test_store () {
     var read = new Store (path);
     read.load ();
     assert_false (read.detect_smbus);
-    assert_cmpstr (read.audio_source, CompareOperator.EQ, "oculus-net.desktop.monitor");
+    assert_cmpstr (read.audio_source, CompareOperator.EQ, "orbylis-net.desktop.monitor");
     assert_cmpint (read.audio_delay_ms, CompareOperator.EQ, 250);
     assert_cmpint (read.audio_gain, CompareOperator.EQ, 70);
     assert_true (read.devices["abc"].color == Colors.rgb (255, 0, 0));
@@ -92,7 +92,7 @@ private const string DUMP = """[
   {"id": 40, "type": "PipeWire:Interface:Node", "info": {"props": {"media.class": "Audio/Source",
      "node.name": "alsa_input.webcam", "node.description": "Webcam"}}},
   {"id": 41, "type": "PipeWire:Interface:Node", "info": {"props": {"media.class": "Audio/Source",
-     "node.name": "oculus-net.desktop.monitor", "node.description": "Desktop"}}},
+     "node.name": "orbylis-net.desktop.monitor", "node.description": "Desktop"}}},
   {"id": 42, "type": "PipeWire:Interface:Node", "info": {"props": {"media.class": "Audio/Source",
      "node.name": "-bad", "node.description": "Option in disguise"}}},
   {"id": 171, "type": "PipeWire:Interface:Node", "info": {"props": {"media.class": "Stream/Output/Audio",
@@ -102,7 +102,7 @@ private const string DUMP = """[
   {"id": 173, "type": "PipeWire:Interface:Node", "info": {"props": {"media.class": "Stream/Output/Audio",
      "node.name": "Firefox", "application.name": "Spotify"}}},
   {"id": 127, "type": "PipeWire:Interface:Node", "info": {"props": {"media.class": "Audio/Source",
-     "node.name": "oculus-lighting-audio"}}},
+     "node.name": "orbylis-lighting-audio"}}},
   {"id": 3, "type": "PipeWire:Interface:Port", "info": {}}
 ]""";
 
@@ -117,7 +117,7 @@ private void test_audio_sources () {
     assert_cmpstr (found[1].id, CompareOperator.EQ, "app:Spotify");
     assert_true (found[1].kind == KIND_APP);
     assert_cmpint (found[1].nodes.length, CompareOperator.EQ, 2);
-    assert_cmpstr (found[2].id, CompareOperator.EQ, "oculus-net.desktop.monitor");
+    assert_cmpstr (found[2].id, CompareOperator.EQ, "orbylis-net.desktop.monitor");
     assert_true (found[2].kind == KIND_REMOTE);
     assert_cmpstr (found[3].id, CompareOperator.EQ, "alsa_input.webcam");
     assert_true (found[3].kind == KIND_INPUT);

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -9,8 +9,8 @@
 using Lighting;
 
 public class Fake.Daemon : Object {
-    private const string NAME = "com.oculusdesktop.Lighting1";
-    private const string PATH = "/com/oculusdesktop/Lighting1";
+    private const string NAME = "org.orbylis.Lighting1";
+    private const string PATH = "/org/orbylis/Lighting1";
 
     public Fake.Server server;
     private DBusConnection bus;

@@ -19,10 +19,10 @@ if get_option('services')
         valac.find_library('posix'),
     ]
 
-    lightingd = executable('oculus-lightingd', daemon_lib_sources, files('daemon/Main.vala', 'daemon/Service.vala'),
+    lightingd = executable('orbylis-lightingd', daemon_lib_sources, files('daemon/Main.vala', 'daemon/Service.vala'),
                dependencies: daemon_deps, install: true, install_dir: libexecdir)
 
-    executable('oculus-lighting-audio', [files('audio/Listener.vala', 'audio/Main.vala', 'common/AudioSources.vala'), spectrum_sources],
+    executable('orbylis-lighting-audio', [files('audio/Listener.vala', 'audio/Main.vala', 'common/AudioSources.vala'), spectrum_sources],
                dependencies: common_deps, install: true, install_dir: libexecdir)
 endif
 

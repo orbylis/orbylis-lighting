@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -46,7 +46,7 @@ public class Lighting.SdkClient : Object {
         yield request (0, Protocol.Packet.CLIENT_FLAGS, flags.steal (), Protocol.Packet.SERVER_FLAGS);
 
         var name = new Protocol.Writer ();
-        name.raw_string ("oculus-lightingd");
+        name.raw_string ("orbylis-lightingd");
         send (0, Protocol.Packet.CLIENT_NAME, name.steal ());
     }
 
@@ -280,7 +280,7 @@ public class Lighting.SdkClient : Object {
     /* Whether motherboard, RAM and graphics card lighting is looked for */
     public void set_detect_smbus (bool enabled) {
         var writer = new Protocol.Writer ();
-        writer.raw_string ("{\"Detectors\":{\"oculus_detect_i2c\":%s}}".printf (enabled.to_string ()));
+        writer.raw_string ("{\"Detectors\":{\"orbylis_detect_i2c\":%s}}".printf (enabled.to_string ()));
         send (0, Protocol.Packet.MODIFY_SETTINGS, writer.steal ());
         send (0, Protocol.Packet.SAVE_SETTINGS, {});
     }

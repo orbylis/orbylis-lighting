@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the com.oculusdesktop.Lighting package.
+# This file is distributed under the same license as the org.orbylis.Lighting package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: com.oculusdesktop.Lighting\n"
+"Project-Id-Version: org.orbylis.Lighting\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 00:00-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -66,8 +66,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/app/MainWindow.vala:42 src/plug/Plug.vala:19
-#: data/app/com.oculusdesktop.Lighting.desktop.in:3
-#: data/app/com.oculusdesktop.Lighting.metainfo.xml.in:6
+#: data/app/org.orbylis.Lighting.desktop.in:3
+#: data/app/org.orbylis.Lighting.metainfo.xml.in:6
 msgid "Lighting"
 msgstr ""
 
@@ -159,8 +159,8 @@ msgstr[1] ""
 msgid "All Devices"
 msgstr ""
 
-#: src/plug/Plug.vala:20 data/app/com.oculusdesktop.Lighting.desktop.in:5
-#: data/app/com.oculusdesktop.Lighting.metainfo.xml.in:7
+#: src/plug/Plug.vala:20 data/app/org.orbylis.Lighting.desktop.in:5
+#: data/app/org.orbylis.Lighting.metainfo.xml.in:7
 msgid "Set the colors of keyboard and computer lights"
 msgstr ""
 
@@ -279,28 +279,28 @@ msgstr ""
 msgid "%s (built into the device)"
 msgstr ""
 
-#: data/app/com.oculusdesktop.Lighting.desktop.in:4
+#: data/app/org.orbylis.Lighting.desktop.in:4
 msgid "RGB Lighting"
 msgstr ""
 
-#: data/app/com.oculusdesktop.Lighting.desktop.in:6
+#: data/app/org.orbylis.Lighting.desktop.in:6
 msgid "rgb;led;backlight;keyboard;color;openrgb;"
 msgstr ""
 
-#: data/app/com.oculusdesktop.Lighting.metainfo.xml.in:9
+#: data/app/org.orbylis.Lighting.metainfo.xml.in:9
 msgid ""
 "Choose colors and effects for the lights of your keyboard, computer and "
 "accessories, paint single keys, and make lights follow the music you play."
 msgstr ""
 
-#: data/app/com.oculusdesktop.Lighting.metainfo.xml.in:13
-msgid "Oculus Desktop"
+#: data/app/org.orbylis.Lighting.metainfo.xml.in:13
+msgid "Orbylis Desktop"
 msgstr ""
 
-#: data/com.oculusdesktop.lighting.policy:9
+#: data/org.orbylis.lighting.policy:9
 msgid "Change the computer's lighting"
 msgstr ""
 
-#: data/com.oculusdesktop.lighting.policy:10
+#: data/org.orbylis.lighting.policy:10
 msgid "Authentication is required to change the lighting"
 msgstr ""

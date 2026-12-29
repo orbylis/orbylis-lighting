@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -17,7 +17,7 @@ namespace Lighting {
     };
 
     public int main (string[] args) {
-        var context = new OptionContext ("- Oculus Lighting service");
+        var context = new OptionContext ("- Orbylis Lighting service");
         context.add_main_entries (OPTIONS, null);
         try {
             context.parse (ref args);
@@ -26,19 +26,19 @@ namespace Lighting {
             return 2;
         }
 
-        var store = new Store (state_path ?? "/var/lib/oculus-lighting/state.json");
+        var store = new Store (state_path ?? "/var/lib/orbylis-lighting/state.json");
         store.load ();
-        var engine = new Engine (store, socket_path ?? "/run/oculus-rgb/openrgb.sock");
+        var engine = new Engine (store, socket_path ?? "/run/orbylis-rgb/openrgb.sock");
         var loop = new MainLoop ();
         Service? service = null;
         int status = 0;
 
         var bus_type = testing ? BusType.SESSION : BusType.SYSTEM;
-        Bus.own_name (bus_type, "com.oculusdesktop.Lighting1", BusNameOwnerFlags.NONE,
+        Bus.own_name (bus_type, "org.orbylis.Lighting1", BusNameOwnerFlags.NONE,
             (connection) => {
                 service = new Service (engine, connection, !testing);
                 try {
-                    connection.register_object ("/com/oculusdesktop/Lighting1", service);
+                    connection.register_object ("/org/orbylis/Lighting1", service);
                 } catch (IOError e) {
                     critical ("Registering: %s", e.message);
                     status = 1;
@@ -50,7 +50,7 @@ namespace Lighting {
             },
             null,
             () => {
-                critical ("Could not get the name com.oculusdesktop.Lighting1");
+                critical ("Could not get the name org.orbylis.Lighting1");
                 status = 1;
                 loop.quit ();
             });

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -40,7 +40,7 @@ private Gtk.Button app_button (DevicePage page) {
 
 private void test_plug () {
     var plug = get_plug (Module.open (null, ModuleFlags.LAZY));
-    assert_cmpstr (plug.code_name, CompareOperator.EQ, "com.oculusdesktop.settings.lighting");
+    assert_cmpstr (plug.code_name, CompareOperator.EQ, "org.orbylis.settings.lighting");
     assert_true (plug.supported_settings.has_key ("hardware/lighting"));
     var done = false;
     plug.search.begin ("rgb", (obj, res) => {
@@ -170,7 +170,7 @@ if [ -e '%s' ]; then echo 'error: no network' >&2; exit 1; fi
     // Asking again while it runs does nothing
     AppInstaller.get_default ().install.begin ();
     Support.wait_until (() => button.sensitive, "installed");
-    assert_cmpstr (Support.read_file (calls), CompareOperator.EQ, "install --system --assumeyes oculus com.oculusdesktop.Lighting\n");
+    assert_cmpstr (Support.read_file (calls), CompareOperator.EQ, "install --system --assumeyes orbylis org.orbylis.Lighting\n");
 
     Support.write_file (fail, "");
     button = app_button (all);
@@ -197,7 +197,7 @@ if [ -e '%s' ]; then echo 'error: no network' >&2; exit 1; fi
     Support.fake_program ("fake-lighting", "touch '%s'\n".printf (opened));
     var applications = Path.build_filename (Environment.get_variable ("XDG_DATA_HOME"), "applications");
     DirUtils.create_with_parents (applications, 0700);
-    Support.write_file (Path.build_filename (applications, "com.oculusdesktop.Lighting.desktop"),
+    Support.write_file (Path.build_filename (applications, "org.orbylis.Lighting.desktop"),
                         "[Desktop Entry]\nType=Application\nName=Lighting\nExec=%s\n".printf (
                             Path.build_filename (dir, "bin", "fake-lighting")));
     Support.wait_until (() => app_button (all).label == "Customize in Lighting…", "the app to be seen", 30);

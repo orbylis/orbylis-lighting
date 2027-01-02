@@ -17,11 +17,6 @@ public class Lighting.DevicesView : Gtk.Box {
     construct {
         client = new Client ();
 
-        var headerbar = new Adw.HeaderBar () {
-            show_title = false
-        };
-        headerbar.add_css_class ("flat");
-
         placeholder = new Granite.Placeholder (_("Looking for Lights…")) {
             icon = new ThemedIcon ("org.orbylis.settings.lighting"),
             vexpand = true
@@ -44,7 +39,6 @@ public class Lighting.DevicesView : Gtk.Box {
         });
 
         var empty_box = new Gtk.Box (VERTICAL, 0);
-        empty_box.append (headerbar);
         empty_box.append (placeholder);
         empty_box.append (detection);
 

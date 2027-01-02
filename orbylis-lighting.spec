@@ -41,6 +41,8 @@ OpenRGB server, and a per-user service that lets lights follow the music.
 
 %package -n orbylis-settings-lighting
 Summary:        Lighting page for System Settings
+# It draws the page's header bar, with the back and window buttons
+Requires:       orbylis-settings-libs%{?_isa} >= 27.0-15
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 # The page installs the Lighting app
 Requires:       flatpak
